@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HISTORIA REPUBLIK — Ruang Gagasan, Pengetahuan, dan Pemikiran Kritis</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader, Playfair Display, Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            journal: {
+              black: '#0B0B0C',
+              charcoal: '#111111',
+              white: '#FFFFFF',
+              cream: '#F6F3EC',
+              creamDark: '#EFECE4',
+              line: '#DDD7CB',
+              lineDark: '#262629',
+              maroon: '#7A1C1C',
+              maroonDeep: '#5E1414',
+              maroonSoft: '#F7ECEC',
+              muted: '#4A4A52',
+              subtle: '#6E6E77',
+            }
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Playfair Display', 'Georgia', 'serif'],
+            display: ['Playfair Display', 'Newsreader', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            journal: '0 18px 44px -18px rgba(11, 11, 12, 0.14)',
+            paper: '0 8px 24px -12px rgba(11, 11, 12, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      color: #0B0B0C;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-journal {
+      font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #articleModal.open {
+      display: flex;
+      animation: modalFade 0.22s ease-out forwards;
+    }
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #toast {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-journal-white text-journal-black selection:bg-journal-maroon selection:text-white">
+
+  <!-- ==================== 1. TOP MASTHEAD & 8-CATEGORY NAVIGATION ==================== -->
+  <header id="masthead" class="sticky top-0 z-40 bg-journal-white/95 backdrop-blur-md border-b border-journal-line transition-shadow duration-300">
+    <!-- Top Utility Bar -->
+    <div class="border-b border-journal-line/70 bg-journal-cream/70">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-10 flex items-center justify-between gap-4 text-[11px] tracking-wide text-journal-muted">
+        <div class="flex items-center gap-3 truncate">
+          <span class="font-semibold uppercase tracking-[0.16em] text-journal-maroon">Jurnal &amp; Ekosistem Pengetahuan</span>
+          <span class="hidden sm:inline text-journal-line">|</span>
+          <span class="hidden sm:inline truncate">Sejarah · Politik · Hukum · Filsafat · Penelitian · Pemerintahan · Kebijakan · Esai</span>
+        </div>
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="#identitas" class="hover:text-journal-maroon transition-colors hidden md:inline">Identitas</a>
+          <a href="#publikasi" class="hover:text-journal-maroon transition-colors font-semibold text-journal-black">Publikasi</a>
+          <a href="#tracker" class="px-3 py-1 rounded-full bg-journal-maroon text-white font-semibold hover:bg-journal-maroonDeep transition-colors">
+            Tracker Riset
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Brand Row -->
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex flex-col group">
+        <span class="font-display text-2xl sm:text-[30px] font-bold tracking-[0.04em] text-journal-black leading-none">
+          HISTORIA REPUBLIK<span class="text-journal-maroon">.</span>
+        </span>
+        <span class="text-[11px] italic font-journal text-journal-muted mt-1">
+          Ruang Gagasan, Pengetahuan, dan Pemikiran Kritis.
+        </span>
+      </a>
+
+      <!-- Desktop Quick Actions -->
+      <div class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.12em] text-journal-muted">
+        <a href="#unggulan" class="hover:text-journal-maroon transition-colors">Unggulan</a>
+        <a href="#ruang-khusus" class="hover:text-journal-maroon transition-colors">Riset &amp; Opini</a>
+        <a href="#publikasi" class="hover:text-journal-maroon transition-colors">Arsip 8 Disiplin</a>
+        <a href="#identitas" class="hover:text-journal-maroon transition-colors">Positioning</a>
+        <a href="#kontak" class="px-4 py-2 rounded-full border border-journal-black text-journal-black hover:bg-journal-black hover:text-white transition-all">
+          Redaksi &amp; Kontak
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" type="button" aria-label="Buka navigasi" class="lg:hidden p-2.5 rounded-xl border border-journal-line text-journal-black hover:bg-journal-cream transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path id="menuOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          <path id="menuClose" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 8-Category Editorial Navigation Strip -->
+    <nav aria-label="Kategori utama multidisipliner" class="border-t border-journal-line/80 bg-journal-white">
+      <div id="headerCategoryNav" class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2.5 text-xs">
+        <!-- Rendered by JS from CATEGORIES -->
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-journal-cream border-t border-journal-line px-5 py-4 space-y-2">
+      <a href="#unggulan" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-journal-black hover:bg-white">Artikel Unggulan</a>
+      <a href="#ruang-khusus" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-journal-black hover:bg-white">Penelitian Ilmiah &amp; Opini</a>
+      <a href="#publikasi" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-journal-black hover:bg-white">Arsip 8 Disiplin</a>
+      <a href="#identitas" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-journal-black hover:bg-white">Identitas &amp; Positioning</a>
+      <a href="#tracker" class="mobile-link block px-3 py-2 rounded-lg text-sm font-semibold text-white bg-journal-maroon text-center">Multi-Disciplinary Tracker</a>
+      <a href="#kontak" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-journal-black hover:bg-white">Kontak</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO EDITORIAL & POSITIONING ==================== -->
+    <section id="beranda" class="bg-journal-cream border-b border-journal-line pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left: Main Tagline, Positioning Switcher & Vision -->
+          <div class="lg:col-span-8 fade-in-up visible">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-journal-line text-[11px] font-semibold uppercase tracking-[0.16em] text-journal-maroon mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-journal-maroon"></span>
+              Edisi Multidisipliner · Vol. IV
+            </div>
+
+            <h1 class="font-journal text-4xl sm:text-5xl lg:text-[58px] font-semibold leading-[1.07] tracking-tight text-journal-black mb-5">
+              Ruang Gagasan, Pengetahuan, dan <span class="italic text-journal-maroon">Pemikiran Kritis.</span>
+            </h1>
+
+            <!-- Interactive Positioning Switcher -->
+            <div class="mb-7 p-4 sm:p-5 rounded-2xl bg-white border border-journal-line shadow-paper">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-journal-subtle">
+                  Alternatif Positioning Editorial
+                </span>
+                <button id="cyclePositioningBtn" type="button" class="text-xs font-semibold text-journal-maroon hover:underline">
+                  Rotasi Positioning &rarr;
+                </button>
+              </div>
+              <p id="activePositioningQuote" class="font-journal italic text-xl sm:text-2xl text-journal-black mb-3">
+                “Melampaui Sejarah, Memahami Negara.”
+              </p>
+              <div id="positioningChips" class="flex flex-wrap gap-1.5">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <p class="text-base sm:text-lg text-journal-muted leading-relaxed mb-4">
+              <strong class="text-journal-black font-semibold">HISTORIA REPUBLIK</strong> adalah ruang intelektual multidisipliner yang dikelola <strong class="text-journal-black font-semibold">Zahir Fabian Rasyid Hidayat</strong>. Sejarah tetap menjadi fondasi utama untuk membaca asal-usul peradaban, namun bukan satu-satunya batas kajian: platform ini mempertemukan <strong class="text-journal-black font-medium">sejarah, politik, hukum, filsafat, ilmu pemerintahan, teori sosial, penelitian ilmiah, dan kebijakan publik</strong>.
+            </p>
+            <p class="text-sm sm:text-base text-journal-muted leading-relaxed mb-8">
+              <strong class="text-journal-black font-semibold">Visi Utama:</strong> Membangun ekosistem pengetahuan yang tidak hanya mengarsipkan masa lalu, tetapi juga menganalisis realitas masa kini dan menawarkan perspektif masa depan—membantu publik memahami bagaimana negara dibentuk, bagaimana kekuasaan bekerja, bagaimana hukum mengatur kehidupan masyarakat, dan bagaimana gagasan membentuk peradaban.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a href="#unggulan" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-journal-black text-white text-sm font-semibold hover:bg-journal-maroon transition-colors">
+                Jelajahi Artikel Unggulan
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="#tracker" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-journal-black border border-journal-black text-sm font-semibold hover:bg-journal-maroon hover:border-journal-maroon hover:text-white transition-colors">
+                Buka Tracker Riset &amp; Bacaan
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Dossier / Index Card -->
+          <aside class="lg:col-span-4 fade-in-up visible">
+            <div class="rounded-3xl bg-journal-charcoal text-white p-6 sm:p-7 shadow-journal border border-journal-lineDark">
+              <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-5">
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-red-300">Indeks Disiplin</span>
+                <span class="font-journal italic text-sm text-journal-cream">8 Bidang Kajian</span>
+              </div>
+
+              <ul id="heroDisciplineIndex" class="space-y-2.5 text-sm">
+                <!-- Rendered by JS -->
+              </ul>
+
+              <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider text-slate-400">Kurator &amp; Penulis</p>
+                  <p class="text-sm font-semibold text-white mt-0.5">Zahir Fabian Rasyid Hidayat</p>
+                </div>
+                <a href="#publikasi" class="px-3.5 py-2 rounded-xl bg-journal-maroon text-white text-xs font-semibold hover:bg-white hover:text-journal-black transition-colors">
+                  Arsip &rarr;
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ARTIKEL UNGGULAN & PUBLIKASI AKADEMIK ==================== -->
+    <section id="unggulan" class="py-16 sm:py-24 bg-white border-b border-journal-line">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-journal-line fade-in-up">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-journal-maroon">Dossier Utama</span>
+            <h2 class="font-journal text-3xl sm:text-4xl font-semibold text-journal-black mt-1">
+              Artikel Unggulan &amp; Publikasi Akademik
+            </h2>
+          </div>
+          <p class="text-sm text-journal-muted max-w-md">
+            Kajian berstruktur jurnal dengan abstrak, kerangka teori, metodologi/sumber, implikasi kebijakan, dan daftar referensi.
+          </p>
+        </div>
+
+        <div id="featuredGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-7 fade-in-up">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. RUANG KHUSUS: PENELITIAN ILMIAH & OPINI / ESAI ==================== -->
+    <section id="ruang-khusus" class="py-16 sm:py-24 bg-journal-cream border-b border-journal-line">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 fade-in-up">
+          <!-- Ruang Penelitian Ilmiah -->
+          <div class="lg:col-span-7">
+            <div class="flex items-center justify-between border-b-2 border-journal-black pb-3 mb-6">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-journal-maroon">Ruang Khusus · Peer-Oriented</span>
+                <h2 class="font-journal text-2xl sm:text-3xl font-semibold text-journal-black mt-0.5">
+                  Penelitian Ilmiah &amp; Kajian Empiris
+                </h2>
+              </div>
+              <button type="button" onclick="selectCategoryFilter('Penelitian Ilmiah', true)" class="text-xs font-semibold text-journal-maroon hover:underline">
+                Lihat semua &rarr;
+              </button>
+            </div>
+            <div id="researchShowcase" class="space-y-4">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Ruang Opini & Esai -->
+          <div class="lg:col-span-5">
+            <div class="flex items-center justify-between border-b-2 border-journal-maroon pb-3 mb-6">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-journal-maroon">Ruang Khusus · Refleksi</span>
+                <h2 class="font-journal text-2xl sm:text-3xl font-semibold text-journal-black mt-0.5">
+                  Opini &amp; Esai Kritis
+                </h2>
+              </div>
+              <button type="button" onclick="selectCategoryFilter('Opini dan Esai', true)" class="text-xs font-semibold text-journal-maroon hover:underline">
+                Semua esai &rarr;
+              </button>
+            </div>
+            <div id="essayShowcase" class="space-y-4">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ARSIP LINTAS DISIPLIN (FILTER 8 KATEGORI + PENCARIAN) ==================== -->
+    <section id="publikasi" class="py-16 sm:py-24 bg-white border-b border-journal-line">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 fade-in-up">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-journal-maroon">Indeks Multidisipliner</span>
+            <h2 class="font-journal text-3xl sm:text-4xl font-semibold text-journal-black mt-1">
+              Arsip Kajian, Naskah &amp; Publikasi
+            </h2>
+          </div>
+
+          <!-- Search Input -->
+          <div class="w-full lg:w-80 relative">
+            <input
+              id="archiveSearch"
+              type="search"
+              placeholder="Cari judul, teori, tokoh, atau kata kunci..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-journal-cream border border-journal-line text-sm text-journal-black placeholder:text-journal-subtle focus:outline-none focus:border-journal-maroon focus:bg-white transition-all"
+            />
+            <svg class="w-4 h-4 text-journal-subtle absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 8-Category Filter Bar -->
+        <div id="archiveFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-8 border-b border-journal-line fade-in-up">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Results Count -->
+        <div class="flex items-center justify-between text-xs text-journal-subtle mb-5">
+          <span id="archiveCountText">Menampilkan seluruh publikasi</span>
+          <button id="clearFiltersBtn" type="button" class="text-journal-maroon font-semibold hover:underline hidden">
+            Reset filter &amp; pencarian
+          </button>
+        </div>
+
+        <!-- Archive Grid -->
+        <div id="archiveGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 fade-in-up">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. IDENTITAS & POSITIONING BRAND ==================== -->
+    <section id="identitas" class="py-16 sm:py-24 bg-journal-creamDark border-b border-journal-line">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start fade-in-up">
+          <div class="lg:col-span-5">
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-journal-maroon">Identitas &amp; Etos Redaksi</span>
+            <h2 class="font-journal text-3xl sm:text-4xl font-semibold text-journal-black mt-2 leading-tight">
+              Karakter Akademis, Kritis &amp; Independen
+            </h2>
+            <p class="text-sm sm:text-base text-journal-muted mt-4 leading-relaxed">
+              HISTORIA REPUBLIK memosisikan diri sebagai jembatan antara tradisi keilmuan, perdebatan teoretis, dan tanggung jawab publik—menolak reduksionisme disiplin tunggal.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-white border border-journal-line p-5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-journal-maroon mb-1.5">01 · Intelektual &amp; Akademis</p>
+              <p class="text-sm text-journal-muted leading-relaxed">Menghadirkan argumentasi terstruktur, definisi konseptual yang presisi, serta rujukan literatur primer dan sekunder.</p>
+            </div>
+            <div class="rounded-2xl bg-white border border-journal-line p-5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-journal-maroon mb-1.5">02 · Kritis, Independen &amp; Argumentatif</p>
+              <p class="text-sm text-journal-muted leading-relaxed">Menguji klaim kekuasaan, konsistensi konstitusi, dan logika kebijakan tanpa tunduk pada kepentingan partisan.</p>
+            </div>
+            <div class="rounded-2xl bg-white border border-journal-line p-5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-journal-maroon mb-1.5">03 · Berbasis Literatur, Data &amp; Teori</p>
+              <p class="text-sm text-journal-muted leading-relaxed">Memadukan jejak historis, kerangka teori negara/hukum, serta indikator empiris yang dapat dipertanggungjawabkan.</p>
+            </div>
+            <div class="rounded-2xl bg-white border border-journal-line p-5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-journal-maroon mb-1.5">04 · Lintas Perspektif &amp; Tata Kelola</p>
+              <p class="text-sm text-journal-muted leading-relaxed">Terbuka pada dialog antar-disiplin dengan orientasi pada kemajuan bangsa, demokrasi konstitusional, keadilan, dan tata kelola.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. MULTI-DISCIPLINARY RESEARCH & READING TRACKER ==================== -->
+    <section id="tracker" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start fade-in-up">
+          <!-- Left: Summary, Metrics, Export & Form -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-journal-maroon">Ruang Kerja Riset</span>
+              <h2 class="font-journal text-3xl sm:text-4xl font-semibold text-journal-black mt-1">
+                Multi-Disciplinary Research &amp; Reading Tracker
+              </h2>
+              <p class="text-sm text-journal-muted mt-2.5 leading-relaxed">
+                Pantau progres bacaan, draf riset, dan sitasi lintas 8 kategori. Kunci penyimpanan: <code class="px-1.5 py-0.5 rounded bg-journal-cream text-xs font-mono text-journal-maroon">historiarepublik_multidisciplinary_tracker_v2</code>.
+              </p>
+              <div class="mt-3 p-3.5 rounded-2xl bg-journal-cream border border-journal-line text-xs text-journal-muted leading-relaxed">
+                <strong class="text-journal-black">Catatan Demo Publik:</strong> Pada versi statis publik, penyimpanan tracker bersifat <strong>lokal / demo per-perangkat</strong> di browser masing-masing pengunjung (bukan database terpusat). Gunakan <strong>Ekspor JSON</strong> atau <strong>Salin Ringkasan</strong> untuk mengarsipkan lintas perangkat.
+              </div>
+            </div>
+
+            <!-- Overall Progress & 8-Category Metrics -->
+            <div class="rounded-3xl bg-journal-cream border border-journal-line p-6 space-y-5">
+              <div>
+                <div class="flex items-end justify-between mb-2">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-journal-subtle">Progres Tuntas (Selesai)</p>
+                    <p id="trackerStatsText" class="text-sm font-medium text-journal-black mt-0.5">0 dari 0 item selesai</p>
+                  </div>
+                  <span id="trackerPercent" class="font-journal text-3xl font-bold text-journal-maroon">0%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-journal-line overflow-hidden">
+                  <div id="trackerProgressBar" class="h-full bg-journal-maroon rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div id="categoryMetrics" class="grid grid-cols-2 gap-2 pt-3 border-t border-journal-line">
+                <!-- Rendered by JS -->
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-3 border-t border-journal-line">
+                <button id="exportJsonBtn" type="button" class="flex-1 min-w-[120px] px-3.5 py-2 rounded-xl bg-white border border-journal-line text-xs font-semibold text-journal-black hover:border-journal-maroon hover:text-journal-maroon transition-colors">
+                  Ekspor JSON
+                </button>
+                <button id="copySummaryBtn" type="button" class="flex-1 min-w-[120px] px-3.5 py-2 rounded-xl bg-white border border-journal-line text-xs font-semibold text-journal-black hover:border-journal-maroon hover:text-journal-maroon transition-colors">
+                  Salin Ringkasan
+                </button>
+              </div>
+            </div>
+
+            <!-- Add Item Form -->
+            <form id="trackerForm" class="rounded-3xl bg-white border border-journal-line shadow-paper p-6 space-y-4">
+              <h3 class="font-journal text-xl font-semibold text-journal-black">Tambah Riset, Naskah atau Bacaan</h3>
+              <div>
+                <label for="trackerTitle" class="block text-xs font-semibold text-journal-muted mb-1">Judul / Topik</label>
+                <input id="trackerTitle" type="text" required placeholder="Contoh: Judicial review & batas diskresi eksekutif" class="w-full px-4 py-2.5 rounded-xl border border-journal-line text-sm focus:outline-none focus:border-journal-maroon" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="trackerCategory" class="block text-xs font-semibold text-journal-muted mb-1">Kategori (8 Disiplin)</label>
+                  <select id="trackerCategory" class="w-full px-3 py-2.5 rounded-xl border border-journal-line text-sm bg-white focus:outline-none focus:border-journal-maroon">
+                    <!-- Rendered by JS -->
+                  </select>
+                </div>
+                <div>
+                  <label for="trackerStatus" class="block text-xs font-semibold text-journal-muted mb-1">Status</label>
+                  <select id="trackerStatus" class="w-full px-3 py-2.5 rounded-xl border border-journal-line text-sm bg-white focus:outline-none focus:border-journal-maroon">
+                    <option value="Belum Mulai">Belum Mulai</option>
+                    <option value="Dalam Kajian">Dalam Kajian</option>
+                    <option value="Peer Review / Draft">Peer Review / Draft</option>
+                    <option value="Selesai">Selesai</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="trackerCitation" class="block text-xs font-semibold text-journal-muted mb-1">Catatan Sitasi / Sumber</label>
+                <input id="trackerCitation" type="text" placeholder="Contoh: Rawls (1971); UUD 1945 Pasal 1(3); Putusan MK" class="w-full px-4 py-2.5 rounded-xl border border-journal-line text-sm focus:outline-none focus:border-journal-maroon" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-journal-maroon text-white font-semibold text-sm hover:bg-journal-maroonDeep transition-colors">
+                + Simpan ke Tracker
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Filters & Tracker List -->
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl bg-journal-cream border border-journal-line p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                <div>
+                  <h3 class="font-journal text-2xl font-semibold text-journal-black">Daftar Agenda &amp; Sitasi</h3>
+                  <div id="trackerStatusBar" class="flex flex-wrap gap-1.5 mt-3">
+                    <button type="button" data-tracker-status="Semua" class="t-status-btn px-3 py-1 rounded-full text-xs font-semibold bg-journal-black text-white">Semua</button>
+                    <button type="button" data-tracker-status="Belum Mulai" class="t-status-btn px-3 py-1 rounded-full text-xs font-medium bg-white border border-journal-line text-journal-muted">Belum Mulai</button>
+                    <button type="button" data-tracker-status="Dalam Kajian" class="t-status-btn px-3 py-1 rounded-full text-xs font-medium bg-white border border-journal-line text-journal-muted">Dalam Kajian</button>
+                    <button type="button" data-tracker-status="Peer Review / Draft" class="t-status-btn px-3 py-1 rounded-full text-xs font-medium bg-white border border-journal-line text-journal-muted">Peer Review / Draft</button>
+                    <button type="button" data-tracker-status="Selesai" class="t-status-btn px-3 py-1 rounded-full text-xs font-medium bg-white border border-journal-line text-journal-muted">Selesai</button>
+                  </div>
+                </div>
+                <button id="resetTrackerBtn" type="button" class="self-start sm:self-center text-xs font-semibold text-journal-muted hover:text-journal-maroon px-3 py-1.5 rounded-lg bg-white border border-journal-line">
+                  Reset Awal
+                </button>
+              </div>
+
+              <!-- Category Filter for Tracker -->
+              <div class="mb-5">
+                <label for="trackerCategoryFilter" class="sr-only">Filter kategori tracker</label>
+                <select id="trackerCategoryFilter" class="w-full sm:w-72 px-3.5 py-2 rounded-xl bg-white border border-journal-line text-xs font-semibold text-journal-black focus:outline-none focus:border-journal-maroon">
+                  <option value="Semua">Semua Kategori (8 Disiplin)</option>
+                </select>
+              </div>
+
+              <div id="trackerList" class="space-y-3">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER EDITORIAL & KONTAK ==================== -->
+  <footer id="kontak" class="bg-journal-black text-white pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+        <div class="lg:col-span-7">
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-red-300">Redaksi, Korespondensi &amp; Kredit</span>
+          <h2 class="font-journal text-3xl sm:text-4xl font-semibold mt-2 leading-tight">
+            HISTORIA REPUBLIK — Ruang Gagasan, Pengetahuan, dan Pemikiran Kritis.
+          </h2>
+          <p class="text-sm text-slate-300 mt-4 max-w-2xl leading-relaxed">
+            Dikembangkan dan dikuratori oleh <strong class="text-white font-semibold">Zahir Fabian Rasyid Hidayat</strong>. Terbuka untuk korespondensi akademik, diskusi lintas disiplin, pengiriman naskah esai/penelitian, dan rujukan publikasi.
+          </p>
+          <p class="text-xs text-slate-400 mt-4 max-w-2xl leading-relaxed border-l-2 border-red-400/70 pl-3">
+            <strong>Catatan Editorial:</strong> Seluruh artikel, abstrak, dan catatan di platform ini disusun untuk kepentingan literasi, kajian ilmiah, dan pemikiran kritis; bukan merupakan nasihat hukum formal atau pendapat hukum yang mengikat.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col justify-center gap-3">
+          <a href="mailto:redaksi@historiarepublik.id" class="flex items-center justify-between px-5 py-4 rounded-2xl bg-white/5 border border-white/15 hover:bg-journal-maroon hover:border-journal-maroon transition-all group">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-slate-400 group-hover:text-red-100">Korespondensi &amp; Naskah</p>
+              <p class="text-sm font-semibold mt-0.5">redaksi@historiarepublik.id</p>
+            </div>
+            <span>&rarr;</span>
+          </a>
+          <div class="grid grid-cols-2 gap-3">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center px-4 py-3 rounded-2xl bg-white/5 border border-white/15 hover:bg-white/10 text-sm font-medium transition-colors">
+              LinkedIn
+            </a>
+            <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center px-4 py-3 rounded-2xl bg-white/5 border border-white/15 hover:bg-white/10 text-sm font-medium transition-colors">
+              Google Scholar
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p class="font-display text-base text-white font-semibold">HISTORIA REPUBLIK<span class="text-red-400">.</span></p>
+        <p>&copy; 2026 HISTORIA REPUBLIK · Zahir Fabian Rasyid Hidayat · Jakarta, Indonesia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL BACA LENGKAP (JURNAL) ==================== -->
+  <div id="articleModal" class="hidden fixed inset-0 z-50 bg-journal-black/70 backdrop-blur-sm items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white w-full max-w-3xl max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-journal-line">
+      <div class="px-6 sm:px-8 py-5 border-b border-journal-line bg-journal-cream flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modalCategory" class="px-3 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-journal-maroon text-white"></span>
+            <span id="modalFormat" class="text-xs font-medium text-journal-muted"></span>
+            <span id="modalReadTime" class="text-xs text-journal-subtle"></span>
+          </div>
+          <h3 id="modalTitle" class="font-journal text-2xl sm:text-3xl font-semibold text-journal-black leading-snug"></h3>
+          <p id="modalMeta" class="text-xs text-journal-muted mt-1.5"></p>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Tutup modal" class="p-2 rounded-full bg-white border border-journal-line text-journal-muted hover:text-journal-maroon shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 sm:px-8 py-6 overflow-y-auto space-y-6">
+        <div class="p-5 rounded-2xl bg-journal-cream border border-journal-line">
+          <h4 class="text-[11px] font-bold uppercase tracking-[0.16em] text-journal-maroon mb-1.5">Ringkasan Eksekutif / Abstrak</h4>
+          <p id="modalSummary" class="font-journal text-base sm:text-lg text-journal-black leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[0.16em] text-journal-subtle mb-2">Argumen &amp; Kerangka Teori</h4>
+          <ul id="modalArguments" class="space-y-2.5 text-sm sm:text-base text-journal-black leading-relaxed list-disc pl-5"></ul>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-journal-maroonSoft border border-journal-maroon/20">
+          <h4 class="text-[11px] font-bold uppercase tracking-[0.16em] text-journal-maroon mb-1.5">Implikasi Kebijakan &amp; Tata Kelola</h4>
+          <p id="modalImplication" class="text-sm sm:text-base text-journal-black leading-relaxed font-medium"></p>
+        </div>
+
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[0.16em] text-journal-subtle mb-2">Metodologi, Sumber &amp; Referensi</h4>
+          <ul id="modalReferences" class="space-y-1.5 text-xs sm:text-sm text-journal-muted leading-relaxed list-decimal pl-5"></ul>
+        </div>
+      </div>
+
+      <div class="px-6 sm:px-8 py-4 border-t border-journal-line bg-journal-cream flex flex-wrap items-center justify-between gap-3">
+        <button id="addFromModalBtn" type="button" class="text-xs sm:text-sm font-semibold text-journal-maroon hover:underline">
+          + Simpan ke Tracker Riset
+        </button>
+        <button id="closeModalFooterBtn" type="button" class="px-5 py-2 rounded-full bg-journal-black text-white text-xs sm:text-sm font-semibold hover:bg-journal-maroon transition-colors">
+          Tutup Naskah
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none px-5 py-3 rounded-2xl bg-journal-black text-white text-sm font-medium shadow-xl">
+    Notifikasi
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const CATEGORIES = [
+      'Sejarah dan Peradaban',
+      'Politik dan Demokrasi',
+      'Hukum dan Konstitusi',
+      'Filsafat dan Teori',
+      'Penelitian Ilmiah',
+      'Ketatanegaraan dan Pemerintahan',
+      'Kebijakan Publik',
+      'Opini dan Esai'
+    ];
+
+    const POSITIONINGS = [
+      '“Melampaui Sejarah, Memahami Negara.”',
+      '“Menelusuri Gagasan, Mengkritisi Kekuasaan.”',
+      '“Pengetahuan untuk Memahami Peradaban.”',
+      '“Ruang Intelektual untuk Masa Depan Republik.”'
+    ];
+
+    const PUBLICATIONS = [
+      {
+        id: 'arsip-negara-peradaban',
+        category: 'Sejarah dan Peradaban',
+        format: 'Artikel Unggulan',
+        featured: true,
+        readTime: '8 menit baca',
+        author: 'Zahir Fabian R. Hidayat',
+        methodology: 'Historiografi komparatif & analisis arsip konstitusional',
+        title: 'Dari Pergerakan Nasional ke Arsitektur Republik: Genealogi Kedaulatan dan Memori Kolektif',
+        abstract: 'Menelaah bagaimana perdebatan BPUPKI, warisan kolonialisme, dan memori perlawanan membentuk imajinasi negara-bangsa Indonesia tanpa mereduksi sejarah menjadi sekadar kronologi tokoh.',
+        arguments: [
+          'Kedaulatan republik lahir dari negosiasi antara pluralitas sosial-politik, tradisi lokal, dan hukum modern.',
+          'Amnesia historis dalam perdebatan kontemporer sering mengulang dilema lama mengenai sentralisasi dan partisipasi warga.',
+          'Sejarah berfungsi sebagai fondasi kritis untuk menguji klaim kesinambungan institusi.'
+        ],
+        implication: 'Pendidikan kewargaan dan kebijakan kebudayaan perlu menumbuhkan literasi sumber primer alih-alih hafalan slogan.',
+        references: [
+          'Anderson, B. (1983). Imagined Communities. Verso.',
+          'Ricklefs, M. C. (2008). A History of Modern Indonesia since c. 1200. Stanford University Press.',
+          'Risalah Sidang BPUPKI–PPKI (Arsip Konstitusi).'
+        ]
+      },
+      {
+        id: 'demokrasi-geopolitik-kekuasaan',
+        category: 'Politik dan Demokrasi',
+        format: 'Artikel Unggulan',
+        featured: true,
+        readTime: '7 menit baca',
+        author: 'Zahir Fabian R. Hidayat',
+        methodology: 'Analisis kelembagaan politik & ekonomi-politik global',
+        title: 'Demokrasi Prosedural, Kartelisasi Partai, dan Geopolitik Rantai Pasok Strategis',
+        abstract: 'Mengurai ketegangan antara konsolidasi elektoral di dalam negeri dan tekanan geopolitik lintas kawasan yang memengaruhi otonomi keputusan negara.',
+        arguments: [
+          'Kualitas demokrasi tidak hanya diukur dari frekuensi pemilu, melainkan akuntabilitas antar-pemilu dan ruang oposisi substantif.',
+          'Ketergantungan pada mineral kritis dan modal lintas batas mengubah kalkulus diplomasi serta regulasi domestik.',
+          'Transparansi pendanaan politik menjadi prasyarat bagi independensi kebijakan publik.'
+        ],
+        implication: 'Penguatan tata kelola partai dan diplomasi ekonomi berbasis kepentingan publik harus berjalan beriringan.',
+        references: [
+          'Levitsky, S., & Ziblatt, D. (2018). How Democracies Die. Crown.',
+          'Katz, R. S., & Mair, P. (1995). Changing Models of Party Organization. Party Politics.'
+        ]
+      },
+      {
+        id: 'konstitusionalisme-ham-reformasi',
+        category: 'Hukum dan Konstitusi',
+        format: 'Publikasi Akademik',
+        featured: true,
+        readTime: '9 menit baca',
+        author: 'Zahir Fabian R. Hidayat',
+        methodology: 'Kajian hukum tata negara normatif & yurisprudensi',
+        title: 'Supremasi Konstitusi, Judicial Review, dan Batas Diskresi Hukum Administrasi Negara',
+        abstract: 'Mengkaji mekanisme checks and balances antara pembentuk undang-undang, kekuasaan kehakiman, dan pejabat tata usaha negara dalam menjaga perlindungan HAM.',
+        arguments: [
+          'Negara hukum menuntut kepastian norma sekaligus proporsionalitas ketika negara menggunakan kewenangan paksa.',
+          'Delegasi pengaturan melalui aturan turunan harus tetap tunduk pada prinsip legalitas dan asas-asas umum pemerintahan yang baik.',
+          'Kepatuhan terhadap putusan peradilan konstitusi merupakan indikator kedewasaan ketatanegaraan.'
+        ],
+        implication: 'Reformasi hukum perlu memperkuat kualitas naskah akademik, partisipasi bermakna, dan mekanisme uji materi yang efektif.',
+        references: [
+          'Asshiddiqie, J. (2010). Konstitusi dan Konstitusionalisme Indonesia. Sinar Grafika.',
+          'Raz, J. (1979). The Authority of Law. Oxford University Press.'
+        ]
+      },
+      {
+        id: 'filsafat-kekuasaan-keadilan',
+        category: 'Filsafat dan Teori',
+        format: 'Publikasi Akademik',
+        featured: false,
+        readTime: '8 menit baca',
+        author: 'Zahir Fabian R. Hidayat',
+        methodology: 'Analisis konseptual filsafat politik & teori sosial kritis',
+        title: 'Wacana, Hegemoni, dan Keadilan Prosedural dalam Negara Hukum Modern',
+        abstract: 'Menghubungkan tradisi liberal-kontraktualisme dengan kritik kekuasaan diskursif untuk membaca bagaimana legitimasi negara diproduksi dan dipertahankan.',
+        arguments: [
+          'Kekuasaan tidak sekadar beroperasi melalui larangan hukum, tetapi juga melalui standardisasi pengetahuan dan bahasa kebijakan.',
+          'Keadilan distributif memerlukan institusi yang adil secara prosedural sekaligus sensitif pada ketimpangan struktural.',
+          'Kritik filosofis menjaga ruang publik agar tidak terjebak pada teknokratisme yang mengabaikan etika.'
+        ],
+        implication: 'Perancangan regulasi digital dan tata kelola AI menuntut kerangka etika publik yang dapat diaudit.',
+        references: [
+          'Rawls, J. (1971). A Theory of Justice. Harvard University Press.',
+          'Foucault, M. (1980). Power/Knowledge. Pantheon Books.'
+        ]
+      },
+      {
+        id: 'penelitian-empiris-kepatuhan',
+        category: 'Penelitian Ilmiah',
+        format: 'Penelitian Ilmiah',
+        featured: false,
+        readTime: '10 menit baca',
+        author: 'Tim Riset HISTORIA REPUBLIK',
+        methodology: 'Mixed-methods: analisis dokumen regulasi & survei kepatuhan',
+        title: 'Beban Kepatuhan Regulasi dan Kapasitas Birokrasi Daerah: Studi Komparatif Perizinan',
+        abstract: 'Penelitian empiris yang memetakan kesenjangan antara desain norma perizinan berbasis risiko dan kesiapan kapasitas verifikasi di tingkat daerah.',
+        arguments: [
+          'Fragmentasi basis data lintas kementerian/lembaga memperpanjang waktu verifikasi substantif di lapangan.',
+          'Kepatuhan sukarela meningkat signifikan ketika pedoman teknis ringkas, konsisten, dan mudah diakses.',
+          'Evaluasi pasca-implementasi (RIA) masih kurang dimanfaatkan untuk mencabut aturan yang tumpang tindih.'
+        ],
+        implication: 'Harmonisasi regulasi harus disertai pendampingan teknis, interoperabilitas data, dan audit dampak berkala.',
+        references: [
+          'OECD (2020). Regulatory Impact Assessment: Best Practice Principles.',
+          'Coglianese, C. (2012). Measuring Regulatory Performance. Penn Law.'
+        ]
+      },
+      {
+        id: 'reformasi-kelembagaan-birokrasi',
+        category: 'Ketatanegaraan dan Pemerintahan',
+        format: 'Publikasi Akademik',
+        featured: false,
+        readTime: '6 menit baca',
+        author: 'Zahir Fabian R. Hidayat',
+        methodology: 'Studi kelembagaan & administrasi publik',
+        title: 'Arsitektur Lembaga Negara dan Reformasi Birokrasi: Menghindari Duplikasi Kewenangan',
+        abstract: 'Mengevaluasi desain organisasi pemerintahan, koordinasi lintas instansi, dan akuntabilitas kinerja aparatur dalam sistem presidensial.',
+        arguments: [
+          'Penambahan badan ad-hoc tanpa rasionalisasi mandat berpotensi melemahkan rantai komando dan anggaran.',
+          'Profesionalisme birokrasi bergantung pada meritokrasi, perlindungan hukum atas diskresi yang sah, dan digitalisasi layanan.',
+          'Akuntabilitas publik menuntut indikator kinerja yang mengukur hasil (outcome), bukan sekadar serapan.'
+        ],
+        implication: 'Penataan kelembagaan negara perlu mengutamakan kejelasan fungsi, efisiensi fiskal, dan kualitas layanan warga.',
+        references: [
+          'Weber, M. (1978). Economy and Society. University of California Press.',
+          'Peters, B. G. (2018). The Politics of Bureaucracy. Routledge.'
+        ]
+      },
+      {
+        id: 'evaluasi-kebijakan-sosial-fiskal',
+        category: 'Kebijakan Publik',
+        format: 'Penelitian Ilmiah',
+        featured: false,
+        readTime: '7 menit baca',
+        author: 'Zahir Fabian R. Hidayat',
+        methodology: 'Policy brief & evaluasi dampak ekonomi-politik',
+        title: 'Ekonomi Politik Subsidi, Perlindungan Sosial, dan Ketahanan Fiskal Republik',
+        abstract: 'Menganalisis kompromi antara stabilitas harga kebutuhan pokok, ketepatan sasaran bantuan sosial, dan ruang fiskal untuk investasi publik.',
+        arguments: [
+          'Kebijakan berbasis komoditas sering memberi manfaat proporsional lebih besar kepada kelompok berpendapatan menengah-atas.',
+          'Pemutakhiran data sosial-ekonomi yang dinamis menentukan keadilan distribusi pada masa guncangan harga.',
+          'Komunikasi kebijakan yang transparan menekan kepanikan pasar dan spekulasi.'
+        ],
+        implication: 'Transisi menuju skema perlindungan sosial adaptif memerlukan tata kelola data dan perlindungan privasi warga.',
+        references: [
+          'Sen, A. (1999). Development as Freedom. Oxford University Press.',
+          'Howlett, M., & Cashore, B. (2009). The Dependent Variable Problem in Policy Change.'
+        ]
+      },
+      {
+        id: 'esai-literasi-kritis-republik',
+        category: 'Opini dan Esai',
+        format: 'Opini & Esai',
+        featured: false,
+        readTime: '5 menit baca',
+        author: 'Zahir Fabian R. Hidayat',
+        methodology: 'Esai reflektif & kritik budaya publik',
+        title: 'Mengapa Republik Membutuhkan Pembaca yang Lambat di Tengah Ekonomi Atensi',
+        abstract: 'Refleksi mengenai kemerosotan kualitas perdebatan publik akibat fragmentasi informasi dan urgensi merawat tradisi membaca mendalam.',
+        arguments: [
+          'Algoritma yang mengganjar kemarahan instan mengikis kapasitas warga untuk membedakan fakta, hipotesis, dan opini.',
+          'Ruang intelektual independen berperan sebagai penyangga agar negara tidak diurus semata oleh siklus berita harian.',
+          'Kedaulatan berpikir merupakan prasyarat kedaulatan politik.'
+        ],
+        implication: 'Mendorong ekosistem jurnal, arsip terbuka, dan diskusi lintas disiplin sebagai infrastruktur demokrasi.',
+        references: [
+          'Habermas, J. (1989). The Structural Transformation of the Public Sphere. MIT Press.',
+          'Postman, N. (1985). Amusing Ourselves to Death. Penguin.'
+        ]
+      }
+    ];
+
+    const DEFAULT_TRACKER = [
+      { id: 1, title: 'Kajian arsip konstitusional & memori pergerakan nasional', category: 'Sejarah dan Peradaban', status: 'Selesai', citation: 'Ricklefs (2008); Risalah Sidang BPUPKI' },
+      { id: 2, title: 'Pemetaan kartelisasi partai & geopolitik rantai pasok', category: 'Politik dan Demokrasi', status: 'Dalam Kajian', citation: 'Levitsky & Ziblatt (2018)' },
+      { id: 3, title: 'Analisis kepatuhan putusan MK & batas diskresi TUN', category: 'Hukum dan Konstitusi', status: 'Peer Review / Draft', citation: 'Asshiddiqie (2010); UU Administrasi Pemerintahan' },
+      { id: 4, title: 'Sintesis keadilan prosedural & teori kekuasaan diskursif', category: 'Filsafat dan Teori', status: 'Dalam Kajian', citation: 'Rawls (1971); Foucault (1980)' },
+      { id: 5, title: 'Tabulasi beban kepatuhan perizinan lintas daerah', category: 'Penelitian Ilmiah', status: 'Peer Review / Draft', citation: 'OECD RIA Guidelines (2020)' },
+      { id: 6, title: 'Audit tumpang tindih kewenangan lembaga negara', category: 'Ketatanegaraan dan Pemerintahan', status: 'Belum Mulai', citation: 'Peters (2018)' },
+      { id: 7, title: 'Evaluasi ketepatan sasaran subsidi & ruang fiskal', category: 'Kebijakan Publik', status: 'Dalam Kajian', citation: 'Sen (1999); Nota Keuangan' },
+      { id: 8, title: 'Esai ruang publik, algoritma & literasi konstitusi', category: 'Opini dan Esai', status: 'Selesai', citation: 'Habermas (1989)' }
+    ];
+
+    const STORAGE_KEY = 'historiarepublik_multidisciplinary_tracker_v2';
+    let currentCategoryFilter = 'Semua';
+    let currentSearchQuery = '';
+    let currentTrackerStatus = 'Semua';
+    let currentTrackerCategory = 'Semua';
+    let positioningIndex = 0;
+    let activePublication = null;
+
+    // ---------- Toast ----------
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    // ---------- Mobile Menu ----------
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.toggle('hidden');
+      document.getElementById('menuOpen').classList.toggle('hidden', !hidden);
+      document.getElementById('menuClose').classList.toggle('hidden', hidden);
+    });
+    document.querySelectorAll('.mobile-link').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        document.getElementById('menuOpen').classList.remove('hidden');
+        document.getElementById('menuClose').classList.add('hidden');
+      });
+    });
+
+    // ---------- Positioning Switcher ----------
+    function renderPositioning() {
+      document.getElementById('activePositioningQuote').textContent = POSITIONINGS[positioningIndex];
+      const chips = document.getElementById('positioningChips');
+      chips.innerHTML = POSITIONINGS.map((text, idx) => {
+        const active = idx === positioningIndex;
+        const shortLabel = text.replace(/[“”."]/g, '');
+        return `
+          <button type="button" onclick="setPositioning(${idx})" class="px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
+            active
+              ? 'bg-journal-black text-white'
+              : 'bg-journal-cream text-journal-muted hover:text-journal-black'
+          }">${shortLabel}</button>
+        `;
+      }).join('');
+    }
+    window.setPositioning = function(idx) {
+      positioningIndex = idx;
+      renderPositioning();
+    };
+    document.getElementById('cyclePositioningBtn').addEventListener('click', () => {
+      positioningIndex = (positioningIndex + 1) % POSITIONINGS.length;
+      renderPositioning();
+    });
+
+    // ---------- Category Navigation & Selects ----------
+    function renderCategoryNavigation() {
+      const headerNav = document.getElementById('headerCategoryNav');
+      headerNav.innerHTML = `
+        <button type="button" data-cat="Semua" onclick="selectCategoryFilter('Semua', true)" class="cat-nav-btn px-3 py-1.5 rounded-full whitespace-nowrap font-semibold bg-journal-black text-white transition-colors">
+          Semua Disiplin
+        </button>
+        ${CATEGORIES.map(cat => `
+          <button type="button" data-cat="${cat}" onclick="selectCategoryFilter('${cat}', true)" class="cat-nav-btn px-3 py-1.5 rounded-full whitespace-nowrap font-medium text-journal-muted hover:text-journal-maroon hover:bg-journal-cream transition-colors">
+            ${cat}
+          </button>
+        `).join('')}
+      `;
+
+      const filterBar = document.getElementById('archiveFilterBar');
+      filterBar.innerHTML = `
+        <button type="button" data-cat="Semua" onclick="selectCategoryFilter('Semua', false)" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-journal-maroon text-white transition-colors">
+          Semua (8 Disiplin)
+        </button>
+        ${CATEGORIES.map(cat => `
+          <button type="button" data-cat="${cat}" onclick="selectCategoryFilter('${cat}', false)" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap bg-journal-cream border border-journal-line text-journal-muted hover:border-journal-maroon hover:text-journal-maroon transition-colors">
+            ${cat}
+          </button>
+        `).join('')}
+      `;
+
+      const heroIndex = document.getElementById('heroDisciplineIndex');
+      heroIndex.innerHTML = CATEGORIES.map((cat, i) => `
+        <li>
+          <button type="button" onclick="selectCategoryFilter('${cat}', true)" class="w-full flex items-center justify-between text-left py-1.5 px-2.5 rounded-xl hover:bg-white/10 transition-colors group">
+            <span class="flex items-center gap-2.5">
+              <span class="text-[11px] font-mono text-red-300">0${i + 1}</span>
+              <span class="text-slate-100 group-hover:text-white font-medium">${cat}</span>
+            </span>
+            <span class="text-xs text-slate-400 group-hover:text-red-300">&rarr;</span>
+          </button>
+        </li>
+      `).join('');
+
+      const formSelect = document.getElementById('trackerCategory');
+      formSelect.innerHTML = CATEGORIES.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+
+      const filterSelect = document.getElementById('trackerCategoryFilter');
+      filterSelect.innerHTML = `<option value="Semua">Semua Kategori (8 Disiplin)</option>` +
+        CATEGORIES.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+    }
+
+    window.selectCategoryFilter = function(category, scrollToArchive) {
+      currentCategoryFilter = category;
+      document.querySelectorAll('.cat-nav-btn').forEach(btn => {
+        const active = btn.dataset.cat === category;
+        btn.className = `cat-nav-btn px-3 py-1.5 rounded-full whitespace-nowrap transition-colors ${
+          active ? 'font-semibold bg-journal-black text-white' : 'font-medium text-journal-muted hover:text-journal-maroon hover:bg-journal-cream'
+        }`;
+      });
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        const active = btn.dataset.cat === category;
+        btn.className = `cat-filter-btn px-4 py-2 rounded-full text-xs whitespace-nowrap transition-colors ${
+          active
+            ? 'font-semibold bg-journal-maroon text-white'
+            : 'font-medium bg-journal-cream border border-journal-line text-journal-muted hover:border-journal-maroon hover:text-journal-maroon'
+        }`;
+      });
+      renderArchive();
+      if (scrollToArchive) {
+        document.getElementById('publikasi').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    // ---------- Featured, Research & Essay Showcases ----------
+    function renderShowcases() {
+      const featured = PUBLICATIONS.filter(p => p.featured);
+      const featuredGrid = document.getElementById('featuredGrid');
+      featuredGrid.innerHTML = featured.map((pub, idx) => {
+        const spanClass = idx === 0 ? 'lg:col-span-6 bg-journal-cream' : 'lg:col-span-3 bg-white';
+        return `
+          <article onclick="openPublicationModal('${pub.id}')" class="${spanClass} cursor-pointer rounded-3xl border border-journal-line p-6 sm:p-7 flex flex-col justify-between hover:border-journal-maroon hover:shadow-journal transition-all group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-journal-maroonSoft text-journal-maroon">
+                  ${pub.category}
+                </span>
+                <span class="text-xs text-journal-subtle">${pub.readTime}</span>
+              </div>
+              <h3 class="font-journal ${idx === 0 ? 'text-2xl sm:text-3xl' : 'text-xl'} font-semibold text-journal-black leading-snug group-hover:text-journal-maroon transition-colors mb-3">
+                ${pub.title}
+              </h3>
+              <p class="text-sm text-journal-muted leading-relaxed mb-4">
+                ${pub.abstract}
+              </p>
+            </div>
+            <div class="pt-4 border-t border-journal-line flex items-center justify-between text-xs">
+              <span class="text-journal-subtle truncate pr-2">${pub.methodology}</span>
+              <span class="font-semibold text-journal-maroon shrink-0">Baca &rarr;</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const researchItems = PUBLICATIONS.filter(p => p.category === 'Penelitian Ilmiah' || p.category === 'Kebijakan Publik' || p.category === 'Ketatanegaraan dan Pemerintahan');
+      document.getElementById('researchShowcase').innerHTML = researchItems.map(pub => `
+        <article onclick="openPublicationModal('${pub.id}')" class="cursor-pointer rounded-2xl bg-white border border-journal-line p-5 hover:border-journal-maroon transition-all group">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-journal-maroon mb-1.5">
+            <span>${pub.category}</span>
+            <span class="text-journal-subtle font-medium normal-case">${pub.readTime}</span>
+          </div>
+          <h3 class="font-journal text-xl font-semibold text-journal-black group-hover:text-journal-maroon transition-colors">
+            ${pub.title}
+          </h3>
+          <p class="text-xs sm:text-sm text-journal-muted mt-2 leading-relaxed">${pub.abstract}</p>
+          <p class="text-[11px] text-journal-subtle mt-3">Metode: ${pub.methodology}</p>
+        </article>
+      `).join('');
+
+      const essayItems = PUBLICATIONS.filter(p => p.category === 'Opini dan Esai' || p.category === 'Filsafat dan Teori');
+      document.getElementById('essayShowcase').innerHTML = essayItems.map(pub => `
+        <article onclick="openPublicationModal('${pub.id}')" class="cursor-pointer rounded-2xl bg-journal-charcoal text-white border border-journal-lineDark p-5 hover:border-red-400 transition-all group">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-red-300">${pub.category}</span>
+          <h3 class="font-journal text-xl font-semibold mt-1.5 group-hover:text-red-200 transition-colors">
+            ${pub.title}
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${pub.abstract}</p>
+          <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+            <span>${pub.author}</span>
+            <span class="text-red-300 font-semibold">Baca esai &rarr;</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------- Archive Grid (Filter + Search) ----------
+    function renderArchive() {
+      const q = currentSearchQuery.trim().toLowerCase();
+      const filtered = PUBLICATIONS.filter(pub => {
+        const matchCat = currentCategoryFilter === 'Semua' || pub.category === currentCategoryFilter;
+        const matchSearch = !q ||
+          pub.title.toLowerCase().includes(q) ||
+          pub.abstract.toLowerCase().includes(q) ||
+          pub.category.toLowerCase().includes(q) ||
+          pub.methodology.toLowerCase().includes(q) ||
+          pub.arguments.some(a => a.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      const hasFilters = currentCategoryFilter !== 'Semua' || q.length > 0;
+      document.getElementById('clearFiltersBtn').classList.toggle('hidden', !hasFilters);
+      document.getElementById('archiveCountText').textContent =
+        `Menampilkan ${filtered.length} dari ${PUBLICATIONS.length} publikasi${currentCategoryFilter !== 'Semua' ? ` · ${currentCategoryFilter}` : ''}`;
+
+      const grid = document.getElementById('archiveGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 rounded-3xl bg-journal-cream border border-dashed border-journal-line">
+            <p class="font-journal text-xl text-journal-black">Tidak ada publikasi yang cocok dengan filter.</p>
+            <p class="text-xs text-journal-muted mt-1">Coba kata kunci lain atau reset filter kategori.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(pub => `
+        <article onclick="openPublicationModal('${pub.id}')" class="cursor-pointer rounded-3xl bg-white border border-journal-line p-6 flex flex-col justify-between hover:border-journal-maroon hover:shadow-paper transition-all group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-journal-cream text-journal-maroon border border-journal-line">
+                ${pub.category}
+              </span>
+              <span class="text-xs text-journal-subtle">${pub.readTime}</span>
+            </div>
+            <h3 class="font-journal text-xl font-semibold text-journal-black leading-snug group-hover:text-journal-maroon transition-colors mb-2.5">
+              ${pub.title}
+            </h3>
+            <p class="text-sm text-journal-muted leading-relaxed">
+              ${pub.abstract}
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-journal-line flex items-center justify-between text-xs">
+            <span class="text-journal-subtle">${pub.format}</span>
+            <span class="font-semibold text-journal-maroon">Buka Naskah &rarr;</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('archiveSearch').addEventListener('input', (e) => {
+      currentSearchQuery = e.target.value;
+      renderArchive();
+    });
+
+    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+      currentSearchQuery = '';
+      document.getElementById('archiveSearch').value = '';
+      selectCategoryFilter('Semua', false);
+    });
+
+    // ---------- Modal Baca Lengkap ----------
+    const modal = document.getElementById('articleModal');
+    window.openPublicationModal = function(id) {
+      const pub = PUBLICATIONS.find(p => p.id === id);
+      if (!pub) return;
+      activePublication = pub;
+
+      document.getElementById('modalCategory').textContent = pub.category;
+      document.getElementById('modalFormat').textContent = pub.format;
+      document.getElementById('modalReadTime').textContent = `· ${pub.readTime}`;
+      document.getElementById('modalTitle').textContent = pub.title;
+      document.getElementById('modalMeta').textContent = `Penulis: ${pub.author} · Metodologi/Sumber: ${pub.methodology}`;
+      document.getElementById('modalSummary').textContent = pub.abstract;
+      document.getElementById('modalArguments').innerHTML = pub.arguments.map(a => `<li>${a}</li>`).join('');
+      document.getElementById('modalImplication').textContent = pub.implication;
+      document.getElementById('modalReferences').innerHTML = pub.references.map(r => `<li>${r}</li>`).join('');
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('closeModalFooterBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    document.getElementById('addFromModalBtn').addEventListener('click', () => {
+      if (!activePublication) return;
+      const items = loadTracker();
+      if (items.some(i => i.title.toLowerCase() === activePublication.title.toLowerCase())) {
+        showToast('Naskah ini sudah terdaftar di Tracker.');
+        return;
+      }
+      items.unshift({
+        id: Date.now(),
+        title: activePublication.title,
+        category: activePublication.category,
+        status: 'Dalam Kajian',
+        citation: activePublication.references[0] || activePublication.methodology
+      });
+      saveTracker(items);
+      renderTracker();
+      showToast('Naskah ditambahkan ke Tracker Riset.');
+    });
+
+    // ---------- Multi-Disciplinary Tracker (localStorage) ----------
+    function loadTracker() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...DEFAULT_TRACKER];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_TRACKER];
+      } catch {
+        return [...DEFAULT_TRACKER];
+      }
+    }
+
+    function saveTracker(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'Selesai') return 'bg-journal-maroon text-white border-journal-maroon';
+      if (status === 'Peer Review / Draft') return 'bg-journal-cream text-journal-black border-journal-black';
+      if (status === 'Dalam Kajian') return 'bg-amber-50 text-amber-900 border-amber-300';
+      return 'bg-white text-journal-muted border-journal-line';
+    }
+
+    function renderCategoryMetrics(items) {
+      const container = document.getElementById('categoryMetrics');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const subset = items.filter(i => i.category === cat);
+        const done = subset.filter(i => i.status === 'Selesai').length;
+        const shortCat = cat.replace(' dan ', ' & ');
+        return `
+          <div class="bg-white rounded-xl p-2.5 border border-journal-line">
+            <p class="text-[10px] font-semibold text-journal-subtle truncate">${shortCat}</p>
+            <p class="text-xs font-bold text-journal-black mt-0.5"><span class="text-journal-maroon">${done}</span>/${subset.length} selesai</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTracker() {
+      const allItems = loadTracker();
+      const total = allItems.length;
+      const done = allItems.filter(i => i.status === 'Selesai').length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById('trackerStatsText').textContent = `${done} dari ${total} item selesai`;
+      document.getElementById('trackerPercent').textContent = `${pct}%`;
+      document.getElementById('trackerProgressBar').style.width = `${pct}%`;
+      renderCategoryMetrics(allItems);
+
+      const visible = allItems.filter(item => {
+        const okStatus = currentTrackerStatus === 'Semua' || item.status === currentTrackerStatus;
+        const okCat = currentTrackerCategory === 'Semua' || item.category === currentTrackerCategory;
+        return okStatus && okCat;
+      });
+
+      const listEl = document.getElementById('trackerList');
+      if (visible.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-2xl bg-white border border-dashed border-journal-line">
+            <p class="text-sm text-journal-muted">Tidak ada item tracker untuk filter ini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = visible.map(item => `
+        <div class="bg-white rounded-2xl border border-journal-line p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-journal-maroon mb-1">${item.category}</span>
+            <h4 class="text-sm sm:text-[15px] font-semibold text-journal-black leading-snug break-words">${item.title}</h4>
+            ${item.citation ? `<p class="text-xs text-journal-subtle mt-1 break-words">Sitasi/Sumber: ${item.citation}</p>` : ''}
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <select aria-label="Status ${item.title}" onchange="updateTrackerStatus(${item.id}, this.value)" class="text-xs font-semibold px-3 py-1.5 rounded-full border cursor-pointer focus:outline-none ${getStatusBadge(item.status)}">
+              <option value="Belum Mulai" ${item.status === 'Belum Mulai' ? 'selected' : ''}>Belum Mulai</option>
+              <option value="Dalam Kajian" ${item.status === 'Dalam Kajian' ? 'selected' : ''}>Dalam Kajian</option>
+              <option value="Peer Review / Draft" ${item.status === 'Peer Review / Draft' ? 'selected' : ''}>Peer Review / Draft</option>
+              <option value="Selesai" ${item.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+            </select>
+            <button type="button" aria-label="Hapus item" onclick="deleteTrackerItem(${item.id})" class="p-1.5 rounded-full text-slate-400 hover:text-journal-maroon hover:bg-journal-cream transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.updateTrackerStatus = function(id, status) {
+      const items = loadTracker().map(i => i.id === id ? { ...i, status } : i);
+      saveTracker(items);
+      renderTracker();
+      showToast(`Status diperbarui: ${status}`);
+    };
+
+    window.deleteTrackerItem = function(id) {
+      const items = loadTracker().filter(i => i.id !== id);
+      saveTracker(items);
+      renderTracker();
+      showToast('Item dihapus dari tracker.');
+    };
+
+    document.getElementById('trackerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('trackerTitle').value.trim();
+      const category = document.getElementById('trackerCategory').value;
+      const status = document.getElementById('trackerStatus').value;
+      const citation = document.getElementById('trackerCitation').value.trim();
+      if (!title) return;
+      const items = loadTracker();
+      items.unshift({ id: Date.now(), title, category, status, citation });
+      saveTracker(items);
+      document.getElementById('trackerTitle').value = '';
+      document.getElementById('trackerCitation').value = '';
+      renderTracker();
+      showToast('Item riset ditambahkan.');
+    });
+
+    document.querySelectorAll('.t-status-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTrackerStatus = btn.dataset.trackerStatus;
+        document.querySelectorAll('.t-status-btn').forEach(b => {
+          const active = b.dataset.trackerStatus === currentTrackerStatus;
+          b.className = `t-status-btn px-3 py-1 rounded-full text-xs transition-colors ${
+            active ? 'font-semibold bg-journal-black text-white' : 'font-medium bg-white border border-journal-line text-journal-muted'
+          }`;
+        });
+        renderTracker();
+      });
+    });
+
+    document.getElementById('trackerCategoryFilter').addEventListener('change', (e) => {
+      currentTrackerCategory = e.target.value;
+      renderTracker();
+    });
+
+    document.getElementById('resetTrackerBtn').addEventListener('click', () => {
+      currentTrackerStatus = 'Semua';
+      currentTrackerCategory = 'Semua';
+      document.getElementById('trackerCategoryFilter').value = 'Semua';
+      document.querySelectorAll('.t-status-btn').forEach(b => {
+        const active = b.dataset.trackerStatus === 'Semua';
+        b.className = `t-status-btn px-3 py-1 rounded-full text-xs ${
+          active ? 'font-semibold bg-journal-black text-white' : 'font-medium bg-white border border-journal-line text-journal-muted'
+        }`;
+      });
+      saveTracker([...DEFAULT_TRACKER]);
+      renderTracker();
+      showToast('Tracker dikembalikan ke data awal.');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const items = loadTracker();
+      const blob = new Blob([JSON.stringify({
+        brand: 'HISTORIA REPUBLIK',
+        tagline: 'Ruang Gagasan, Pengetahuan, dan Pemikiran Kritis.',
+        storageKey: STORAGE_KEY,
+        exportedAt: new Date().toISOString(),
+        items
+      }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'historiarepublik-multidisciplinary-tracker.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Tracker berhasil diekspor ke JSON.');
+    });
+
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const items = loadTracker();
+      const lines = [
+        'Ringkasan Tracker — HISTORIA REPUBLIK (Multidisipliner)',
+        `Total: ${items.length} | Selesai: ${items.filter(i => i.status === 'Selesai').length}`,
+        ''
+      ];
+      CATEGORIES.forEach(cat => {
+        const subset = items.filter(i => i.category === cat);
+        lines.push(`[${cat}] (${subset.filter(i => i.status === 'Selesai').length}/${subset.length} selesai)`);
+        subset.forEach(i => lines.push(`- (${i.status}) ${i.title}${i.citation ? ` [${i.citation}]` : ''}`));
+        lines.push('');
+      });
+      const helper = document.createElement('textarea');
+      helper.value = lines.join('\n').trim();
+      helper.style.position = 'fixed';
+      helper.style.left = '-9999px';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        showToast('Ringkasan tracker disalin ke clipboard.');
+      } catch {
+        showToast('Gagal menyalin ringkasan.');
+      } finally {
+        helper.remove();
+      }
+    });
+
+    // ---------- Scroll Reveal ----------
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+    // ---------- Init ----------
+    renderPositioning();
+    renderCategoryNavigation();
+    renderShowcases();
+    renderArchive();
+    renderTracker();
+  </script>
+</body>
+</html>
